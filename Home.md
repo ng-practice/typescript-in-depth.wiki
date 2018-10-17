@@ -151,3 +151,10 @@ function dueDates(tasks: any[]) {
 	* `addTaskToList`
 	* `getSortedDescByPriority`
 	* `dueDates`
+
+## 10. Class
+* Introduce a class called `TodoList` 
+* Add the method `addTaskToList` to that class.
+* Add the method `dueDates` to that class.
+* Add the method `getSortedDescByPriority` to that class.
+* Make tasks a member of `TodoList`
