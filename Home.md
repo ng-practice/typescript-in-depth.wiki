@@ -180,3 +180,9 @@ import {TodoList, Task } from './models';
 
 // Use TodoList API...
 ```
+
+## 12. Debugging I
+
+- Open your Chrome Browser and enter `chrome://inspect/#devices` address field
+- Open the displayed remote target
+
