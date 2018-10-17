@@ -1,9 +1,10 @@
 # TypeScript In Depth
 
 ## 1. Preparation | Warm up
-* Create a directory  at your  system where you store you coding samples
-* Initialize npm (see the command in the code sample below)
-* Start your editor
+
+- Create a directory at your system where you store you coding samples
+- Initialize npm (see the command in the code sample below)
+- Start your editor
 
 ```bash
 # somewhere in your system
@@ -21,8 +22,9 @@ code .
 ```
 
 ## 2. TS Config | Basic configuration
-* Create a `tsconfig.json` in the root of the folder you created initially for your workshop.
-* Add the following content to it
+
+- Create a `tsconfig.json` in the root of the folder you created initially for your workshop.
+- Add the following content to it
 
 ```json
 {
@@ -34,9 +36,11 @@ code .
 ```
 
 ## 3. Hello TypeScript
-* Create a directory `src` that will contain all your samples
-* Inside `src/` create another directory `1-welcome` containing an `index.ts` file
-* Add the following code
+
+- Create a directory `src` that will contain all your samples
+- Inside `src/` create another directory `1-welcome` containing an `index.ts` file
+- Add the following code
+
 ```typescript
 // src/1-welcome/index.ts
 
@@ -45,7 +49,7 @@ const greeting = 'Hello TypeScript';
 console.log(greeting);
 ```
 
-* Afterwards compile and run the code with `node`
+- Afterwards compile and run the code with `node`
 
 ```bash
 # Transpile TypeScript to JavaScript
@@ -56,17 +60,18 @@ node ./src/1-welcome/index.js
 ```
 
 ## 4. Basic Types | Simple Task List
-* Create a directory `task-board/`
-* Inside the directory `task-board/`, create a file `index.ts` 
-* Add the following properties to the `index.ts` and initialise them with some default values
-	* const *tasks*: any[]
-	* const *id*: string
-	*  const *title*: string
-	*  const *text*: string
-	*  const *priority* : number
-	*  const *isDone*: boolean
-* Implement a method that  takes all parameters above except of  tasks.
-* Create an object from the passed arguments and adds it to the list *tasks*.
+
+- Create a directory `task-board/`
+- Inside the directory `task-board/`, create a file `index.ts`
+- Add the following properties to the `index.ts` and initialise them with some default values
+  - const _tasks_: any[]
+  - const _id_: string
+  - const _title_: string
+  - const _text_: string
+  - const _priority_ : number
+  - const _isDone_: boolean
+- Implement a method that takes all parameters above except of tasks.
+- Create an object from the passed arguments and adds it to the list _tasks_.
 
 ```typescript
 addTaskToList(id, title, text, ...) {
@@ -74,18 +79,20 @@ addTaskToList(id, title, text, ...) {
   tasks.push(task);
 }
 ```
+
 ## 5. Enum Introduction
-* Create a directory `enum/`
-* Inside the directory `enum/`, create a file `index.ts` 
-* Create an enum and log it’s values
-* 👓 Have a look at the compiled  code
-* Try to log the names of the enum entries to the console
+
+- Create a directory `enum/`
+- Inside the directory `enum/`, create a file `index.ts`
+- Create an enum and log it’s values
+- 👓 Have a look at the compiled code
+- Try to log the names of the enum entries to the console
 
 ```typescript
 enum Priority {
- Low,
- Medium,
- High
+  Low,
+  Medium,
+  High
 }
 
 console.log(Priority.Low);
@@ -93,80 +100,78 @@ console.log(Priority.Low);
 ```
 
 ## 6. Task List | Use an Enum
-* Instead of  passing a `number` introduce an Enum called `TaskPriority` having the values `Low`, `Medium`, `High`
-* You may expect that the method `addTaskToList` breaks now, but it is not.
-Think about why your code still works.
-* Write a method `getSortedDescByPriority` that takes the task array.
-	* It should sort the task in descendant order by the priority property meaning that the highest priority comes first.
+
+- Instead of passing a `number` introduce an Enum called `TaskPriority` having the values `Low`, `Medium`, `High`
+- You may expect that the method `addTaskToList` breaks now, but it is not.
+  Think about why your code still works.
+- Write a method `getSortedDescByPriority` that takes the task array. \* It should sort the task in descendant order by the priority property meaning that the highest priority comes first.
 
 ## 7. Task List | String Enum
-* Turn your number enum into a string enum
-* Adjust  `getSortedDescByPriority `to work with the new enum values.
-	* Hint: The string method `localeCompare`  helps sorting
+
+- Turn your number enum into a string enum
+- Adjust `getSortedDescByPriority`to work with the new enum values. \* Hint: The string method `localeCompare` helps sorting
 
 ```typescript
 // task-board/index.ts
 enum TaskPriority {
- Low = 'Low',
- Medium = 'Medium', 
- High = 'High'
+  Low = 'Low',
+  Medium = 'Medium',
+  High = 'High'
 }
 ```
 
 ## 8. Never | Exhaustiveness Check
-* Add a function that  returns  due dates based on the priority of each task.
-	* Low => ’Sometimes`
-	* Medium => ’Today’
-	* High => ‘Now’
-* Implement the needed logic using a switch-case-statement
-* Add the exhaustiveness to the `default` path of the switch-case-statement
-* Afterwards add a new priority “VeryHigh” to the enum TaskPriority.
-Note that your program will not compile until you add the missing priority to the switch-case statement.
-> *Think* How does TypeScript achieve that?
+
+- Add a function that returns due dates based on the priority of each task.
+  _ Low => ’Sometimes`
+  _ Medium => ’Today’ \* High => ‘Now’
+- Implement the needed logic using a switch-case-statement
+- Add the exhaustiveness to the `default` path of the switch-case-statement
+- Afterwards add a new priority “VeryHigh” to the enum TaskPriority.
+  Note that your program will not compile until you add the missing priority to the switch-case statement.
+  > _Think_ How does TypeScript achieve that?
 
 ```typescript
 function assertNever(value: never): never {
-  throw new Error(
-    `Expected never to be called but got ${value}`
-  );
+  throw new Error(`Expected never to be called but got ${value}`);
 }
 
 // ...
 function dueDates(tasks: any[]) {
   return tasks.map(task => {
-    switch(task.priority) {
-      case TaskPriority.Low: return 'Sometimes';
+    switch (task.priority) {
+      case TaskPriority.Low:
+        return 'Sometimes';
       // ...
-     default: assertNever(task.priority);
+      default:
+        assertNever(task.priority);
     }
   });
 }
-
 ```
 
 ## 9. Task | Introduce Interface
 
-* Add an interface `Task`
-* Add all known properties to it
-* Use that interface everywhere in the code
-	* `addTaskToList`
-	* `getSortedDescByPriority`
-	* `dueDates`
+- Add an interface `Task`
+- Add all known properties to it
+- Use that interface everywhere in the code
+  _ `addTaskToList`
+  _ `getSortedDescByPriority` \* `dueDates`
 
 ## 10. Class
 
-* Create the file `todo-list.ts` inside `task-board/models` and add a class called `TodoList`.
-* Add the method `addTaskToList` to that class.
-* Add the method `dueDates` to that class.
-* Add the method `getSortedDescByPriority` to that class.
-* Make tasks a member of `TodoList`.
-* Now `task-board/index.ts` should just use the API of `TodoList` and may do some `console.log`s.
+- Create the file `todo-list.ts` inside `task-board/models` and add a class called `TodoList`.
+- Add the method `addTaskToList` to that class.
+- Add the method `dueDates` to that class.
+- Add the method `getSortedDescByPriority` to that class.
+- Make tasks a member of `TodoList`.
+- Now `task-board/index.ts` should just use the API of `TodoList` and may do some `console.log`s.
 
 ## 11. Barrels
 
-* Create an `index.ts` File in `task-board/models`.
-* Export all the files from `models/` using your barrel.
-* Simplify the import statements in your `task-board/index.ts`
+- Create an `index.ts` File in `task-board/models`.
+- Export all the files from `models/` using your barrel.
+- Simplify the import statements in your `task-board/index.ts`
 
 ```typescript
 // task-board/models/index.ts
@@ -176,7 +181,7 @@ export * from './your-other-model.ts';
 
 ```typescript
 // task-board/index.ts
-import {TodoList, Task } from './models';
+import { TodoList, Task } from './models';
 
 // Use TodoList API...
 ```
@@ -210,3 +215,26 @@ import {TodoList, Task } from './models';
 ```
 
 ## 14. Debugging | Visual Studio Code
+
+- Create the directory `.vscode` inside your root folder
+- Create `launch.json` inside `.vscode/`
+- Apply the following settings to **launch.json**.
+- Switch to VS-Codes Debug View (`CTRL`+`SHIFT`+`D`)
+- Select the Configuration Taskboard from the select box and press the green arrow button to execute your code.
+- Set at least one breakpoint inside `index.ts` and try to debug that file.
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Taskboard",
+      "program": "${workspaceFolder}/src/task-board/dist/index.js"
+    }
+  ]
+}
+```
+
+![vscode-inspect](./images/debugging-2.png)
