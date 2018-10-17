@@ -132,11 +132,14 @@ function assertNever(value: never): never {
 }
 
 // ...
-
-switch(task.priority) {
-  case TaskPriority.Low: return 'Sometimes';
-  // ...
-  default: assertNever(task.priority);
+function dueDates(tasks: any[]) {
+  return tasks.map(task => {
+    switch(task.priority) {
+      case TaskPriority.Low: return 'Sometimes';
+      // ...
+     default: assertNever(task.priority);
+    }
+  });
 }
 
 ```
