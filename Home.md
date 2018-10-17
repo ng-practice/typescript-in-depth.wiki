@@ -181,8 +181,32 @@ import {TodoList, Task } from './models';
 // Use TodoList API...
 ```
 
-## 12. Debugging I
+## 12. tsconfig | outDir
 
+- Specify the `outDir` parameter in your `tsconfig.json`
+- Compile the task-board source
+  - `tsc --project ./src/task-board/tsconfig.json`
+- Run the compiled code to see if everything still works fine.
+  - `node ./src/task-board/dist`
+- Finally, add `dist/` to your `.gitconfig`
+  - You never want to commit and push the compilation result.
+
+## 13. Debugging | Node Inspector
+
+- Configure the TypeScript Compiler to emit `SourceMaps`.
 - Open your Chrome Browser and enter `chrome://inspect/#devices` address field
-- Open the displayed remote target
+- Open the displayed remote target by clicking the link **inspect**.
+- Set a few break points by clicking on the line numbers in editor view of the developer tools.
 
+  ![chrome-inspect](./images/debugging-1.png)
+
+```json
+{
+  "compilerOptions": {
+    // ...
+    "inlineSourceMap": true
+  }
+}
+```
+
+## 14. Debugging | Visual Studio Code
