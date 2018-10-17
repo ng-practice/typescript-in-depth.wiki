@@ -145,6 +145,7 @@ function dueDates(tasks: any[]) {
 ```
 
 ## 9. Task | Introduce Interface
+
 * Add an interface `Task`
 * Add all known properties to it
 * Use that interface everywhere in the code
@@ -153,8 +154,29 @@ function dueDates(tasks: any[]) {
 	* `dueDates`
 
 ## 10. Class
-* Introduce a class called `TodoList` 
+
+* Create the file `todo-list.ts` inside `task-board/models` and add a class called `TodoList`.
 * Add the method `addTaskToList` to that class.
 * Add the method `dueDates` to that class.
 * Add the method `getSortedDescByPriority` to that class.
-* Make tasks a member of `TodoList`
+* Make tasks a member of `TodoList`.
+* Now `task-board/index.ts` should just use the API of `TodoList` and may do some `console.log`s.
+
+## 11. Barrels
+
+* Create an `index.ts` File in `task-board/models`.
+* Export all the files from `models/` using your barrel.
+* Simplify the import statements in your `task-board/index.ts`
+
+```typescript
+// task-board/models/index.ts
+export * from './your-model.ts';
+export * from './your-other-model.ts';
+```
+
+```typescript
+// task-board/index.ts
+import {TodoList, Task } from './models';
+
+// Use TodoList API...
+```
