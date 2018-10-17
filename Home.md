@@ -1,1 +1,150 @@
-Welcome to the typescript-in-detpth wiki!
+# TypeScript In Depth
+
+## 1. Preparation | Warm up
+* Create a directory  at your  system where you store you coding samples
+* Initialize npm (see the command in the code sample below)
+* Start your editor
+
+```bash
+# somewhere in your system
+mkdir typescript-workshop
+cd typescript-workshop
+
+# inside typescript-workshop/
+npm init -y
+
+# create a directory where all exercise will be saved
+mkdir src
+
+# Start VS Code
+code .
+```
+
+## 2. TS Config | Basic configuration
+* Create a `tsconfig.json` in the root of the folder you created initially for your workshop.
+* Add the following content to it
+
+```json
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "es5"
+  }
+}
+```
+
+## 3. Hello TypeScript
+* Create a directory `src` that will contain all your samples
+* Inside `src/` create another directory `1-welcome` containing an `index.ts` file
+* Add the following code
+```typescript
+// src/1-welcome/index.ts
+
+const greeting = 'Hello TypeScript';
+
+console.log(greeting);
+```
+
+* Afterwards compile and run the code with `node`
+
+```bash
+# Transpile TypeScript to JavaScript
+tsc ./src/1-welcome/index.ts
+
+# Execute transpiled JavaScript-Source
+node ./src/1-welcome/index.js
+```
+
+## 4. Basic Types | Simple Task List
+* Create a directory `task-board/`
+* Inside the directory `task-board/`, create a file `index.ts` 
+* Add the following properties to the `index.ts` and initialise them with some default values
+	* const *tasks*: any[]
+	* const *id*: string
+	*  const *title*: string
+	*  const *text*: string
+	*  const *priority* : number
+	*  const *isDone*: boolean
+* Implement a method that  takes all parameters above except of  tasks.
+* Create an object from the passed arguments and adds it to the list *tasks*.
+
+```typescript
+addTaskToList(id, title, text, ...) {
+  const task = { ... };
+  tasks.push(task);
+}
+```
+## 5. Enum Introduction
+* Create a directory `enum/`
+* Inside the directory `enum/`, create a file `index.ts` 
+* Create an enum and log it’s values
+* 👓 Have a look at the compiled  code
+* Try to log the names of the enum entries to the console
+
+```typescript
+enum Priority {
+ Low,
+ Medium,
+ High
+}
+
+console.log(Priority.Low);
+// TODO: Log the names of all enum entries
+```
+
+## 6. Task List | Use an Enum
+* Instead of  passing a `number` introduce an Enum called `TaskPriority` having the values `Low`, `Medium`, `High`
+* You may expect that the method `addTaskToBoard` breaks now, but it is not.
+Think about why your code still works.
+* Write a method `getSortedDescByPriority` that takes the task array.
+	* It should sort the task in descendant order by the priority property meaning that the highest priority comes first.
+
+## 7. Task List | String Enum
+* Turn your number enum into a string enum
+* Adjust  `getSortedDescByPriority `to work with the new enum values.
+	* Hint: The string method `localeCompare`  helps sorting
+
+```typescript
+// task-board/index.ts
+enum TaskPriority {
+ Low = 'Low',
+ Medium = 'Medium', 
+ High = 'High'
+}
+```
+
+## 8. Never | Exhaustiveness Check
+* Add a function that  returns  due dates based on the priority of each task.
+	* Low => ’Sometimes`
+	* Medium => ’Today’
+	* High => ‘Now’
+* Implement the needed logic using a switch-case-statement
+* Add the exhaustiveness to the `default` path of the switch-case-statement
+* Afterwards add a new priority “VeryHigh” to the enum TaskPriority.
+Note that your program will not compile until you add the missing priority to the switch-case statement.
+> *Think* How does TypeScript achieve that?
+
+```typescript
+function assertNever(value: never): never {
+  throw new Error(
+    `Expected never to be called but got ${value}`
+  );
+}
+
+// ...
+
+switch(task.priority) {
+  case TaskPriority.Low: return 'Sometimes';
+  // ...
+  default: assertNever(task.priority);
+}
+
+```
+
+## 9. Task | Introduce Interface
+* Add an interface `Task`
+* Add all known properties to it
+* Use that interface everywhere in the code
+	* `addTaslToList`
+	* `getSortedDescByPriority`
+	* `dueDates`
