@@ -94,7 +94,7 @@ console.log(Priority.Low);
 
 ## 6. Task List | Use an Enum
 * Instead of  passing a `number` introduce an Enum called `TaskPriority` having the values `Low`, `Medium`, `High`
-* You may expect that the method `addTaskToBoard` breaks now, but it is not.
+* You may expect that the method `addTaskToList` breaks now, but it is not.
 Think about why your code still works.
 * Write a method `getSortedDescByPriority` that takes the task array.
 	* It should sort the task in descendant order by the priority property meaning that the highest priority comes first.
