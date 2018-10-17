@@ -148,6 +148,6 @@ function dueDates(tasks: any[]) {
 * Add an interface `Task`
 * Add all known properties to it
 * Use that interface everywhere in the code
-	* `addTaslToList`
+	* `addTaskToList`
 	* `getSortedDescByPriority`
 	* `dueDates`
