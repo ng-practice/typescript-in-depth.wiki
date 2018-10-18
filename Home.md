@@ -248,7 +248,7 @@ import { TaskList, Task } from './models';
   - `UrgentTasks`
   - `MandatoryTasks`
 - When a task has the priority `High` or `VeryHigh` it is an `UrgentTask`
-- When a tas has the priority `Low` or `Medium` it is a `MandatoryTask`.
+- When a task has the priority `Low` or `Medium` it is a `MandatoryTask`.
 - Add a new method to the `TaskList` called `addUrgentTask` that accepts a Task and UrgentTask as a priority
 
 ```typescript
