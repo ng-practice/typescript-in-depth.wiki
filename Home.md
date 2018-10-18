@@ -245,8 +245,8 @@ import { TaskList, Task } from './models';
 # 15. Discriminated Unions | Enhance task board priorities
 
 - Create two union types to build two categories of tasks
-  - `UrgentTasks`
-  - `MandatoryTasks`
+  - `UrgentTask`
+  - `MandatoryTask`
 - When a task has the priority `High` or `VeryHigh` it is an `UrgentTask`
 - When a task has the priority `Low` or `Medium` it is a `MandatoryTask`.
 - Add a new method to the `TaskList` called `addUrgentTask` that accepts a Task and UrgentTask as a priority
