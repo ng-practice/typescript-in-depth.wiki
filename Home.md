@@ -408,3 +408,20 @@ export function createMutator<T>(
 - Take 15 minutes to read through the [TSLint core rules](https://palantir.github.io/tslint/rules/).
 - Pick your favorite rule and explain it to the other attendees.
 - Mention why you think that this rule adds a benefit to the coding guidelines of a project.
+
+25. Apply tslint rules from Airbnb
+
+- Install tslint rule set form Airbnb
+
+```bash
+npm install tslint-config-airbnb --save-dev
+```
+
+- Configure your tslint.json to use the configuration of airbnb instead of the default one.
+
+```diff
+{
+  - "extends": [ "tslint:recommended" ]
+  + "extends": [ "tslint-config-airbnb" ]
+}
+```
