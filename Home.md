@@ -292,12 +292,10 @@ class TaskList {
 type taskId = Task['id']; // string
 
 // iterate through properties
-type taskProps = { [prop in keyof Task] };
+type taskProps = { [prop in keyof Task]:  };
 
 // transform property types
-type optionalTaskProperties = { 
-  [prop in keyof Task]?: Task[prop];
-};
+type optionalTaskProperties = { [prop in keyof Task]?: Task[prop] };
 ```
 
 ## 19. Configure a path alias
@@ -308,15 +306,82 @@ type optionalTaskProperties = {
 
 ```json
 {
-"compilerOptions": {
-  // ...
+  "compilerOptions": {
+    // ...
 
-  "baseUrl": ".",
-  "paths": {
-    "@models/*": [
-      "./models/*"
-    ]
+    "baseUrl": ".",
+    "paths": {
+      "@models/*": ["./models/*"]
+    }
   }
- }
 }
+```
+
+## 20. Build your own factory (Generic warmup)
+
+- Introduce a generic method `create<T>`
+- This method takes one argument that is the token of the type which should be created.
+- Use this function to create an instance of `TaskList`
+
+```typescript
+type Constructor<T = {}> = new (...args: any[]) => T
+
+function create<T>(construct: Constructor<T>): T {
+  return new construct();
+}
+
+const list = create(TaskList);
+console.log(instanceof list === Tasklist);
+```
+
+## 21. Build generic `ModelMutator<T>`
+
+- Unify the process mutating objects by providing a generic mutator
+- Create a factory function (`createModelMutator<T>`) that yields an object providing several mutation operations.
+
+```typescript
+export interface Dictionary<T> {
+  [id: string]: T;
+}
+
+export interface ModelMutator<T> {
+  addOne(ModelMutator: T, entities: Dictionary<T>): Dictionary<T>;
+  addMany(ModelMutator: T[], entities: Dictionary<T>): Dictionary<T>;
+}
+
+export function createMutator<T>(): ModelMutator<T>;
+```
+
+## 22. Make `ModelMutator<T>` accepting options
+
+- Different models can have different property names and types for their keys.
+
+  ```typescript
+  interface Task {
+    id: string;
+    // ...
+  }
+
+  interface TaskComments {
+    guid: string;
+    // ...
+  }
+  ```
+
+- Make the `ModelMutator<T>` accepting options
+- Specify a method that is used by the `ModelMutator<T>` to access the desired key property
+
+```typescript
+export interface ModelMutatorOptions<T> {
+  getIdentifier: (entity: T) => string | number;
+}
+
+const options: ModelMutatorOptions<Task> = {
+  // call getIdentifier inside the ModelMutator to access the id.
+  getIdentifier: task => task.id
+};
+
+export function createMutator<T>(
+  options: EntityMutatorOptions<T>
+): ModelMutator<T>;
 ```
