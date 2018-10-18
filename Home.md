@@ -199,6 +199,7 @@ import { TaskList, Task } from './models';
 ## 13. Debugging | Node Inspector
 
 - Configure the TypeScript Compiler to emit `SourceMaps`.
+- Recompile your app!
 - Start the debugger with the following command
   - `node --inspect-brk ./src/task-board/dist`
 - Open your Chrome Browser and enter `chrome://inspect/#devices` address field
