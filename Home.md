@@ -244,17 +244,17 @@ import { TaskList, Task } from './models';
 
 # 15. Discriminated Unions | Enhance task board priorities
 
-- Create two union types to build two catagories of tasks
-  - UrgentTasks
-  - OptionalTasks
+- Create two union types to build two categories of tasks
+  - `UrgentTasks`
+  - `MandatoryTasks`
 - When a task has the priority `High` or `VeryHigh` it is an `UrgentTask`
 - When a tas has the priority `Low` or `Medium` it is a `MandatoryTask`.
-- Add a new method to the `TaskList` called `addUrgentTask` that accepts a Task and UrgentTask as priority
+- Add a new method to the `TaskList` called `addUrgentTask` that accepts a Task and UrgentTask as a priority
 
 ```typescript
 class TaskList {
   // ...
-  addUrgentTask(task: Task, priority: TaskPriority) {
+  addUrgentTask(task: Task, priority: UrgentTask) {
     const urgentTask = { ...task, priority };
     // add urgentTask to List
   }
