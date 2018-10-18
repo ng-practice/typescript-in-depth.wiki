@@ -160,7 +160,7 @@ function dueDates(tasks: any[]) {
 
 ## 10. Class
 
-- Create the file `todo-list.ts` inside `task-board/models` and add a class called `TaskList`.
+- Create the file `task-list.ts` inside `task-board/models` and add a class called `TaskList`.
 - Add the method `addTaskToList` to that class.
 - Add the method `dueDates` to that class.
 - Add the method `getSortedDescByPriority` to that class.
