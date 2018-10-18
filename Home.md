@@ -238,3 +238,40 @@ import { TodoList, Task } from './models';
 ```
 
 ![vscode-inspect](./images/debugging-2.png)
+
+# 15. Discriminated Unions | Enhance task board priorities
+
+- Create two union types to build two catagories of tasks
+  - UrgentTasks
+  - OptionalTasks
+- When a task has the priority `High` or `VeryHigh` it is an `UrgentTask`
+- When a tas has the priority `Low` or `Medium` it is a `MandatoryTask`.
+- Add a new method to the `TaskList` called `addUrgentTask` that accepts a Task and UrgentTask as priority
+
+```typescript
+class TodoList {
+  // ...
+  addUrgentTask(task: Task, priority: TaskPriority) {
+    const urgentTask = { ...task, priority };
+    // add urgentTask to List
+  }
+}
+```
+
+## 16. Write your first Type Guard
+
+- Introduce a `private` method to `ToDoList` called `isUrgent()`
+- Check whether a task is urgent or mandatory by checking it's priority property
+- After that, have a look how TypeScript infers the type using your Type Guard
+- Write another method `getUrgent` that yields a filtered list of tasks that must have an urgent priority
+  - Use the Type Guard to filter the tasks.
+
+```typescript
+class TodoList {
+  // ...
+
+  private isUrgent(priority: TaskPriority): priority is UrgentTask {
+    // yield true if an urgent priority is detected.
+  }
+}
+```
