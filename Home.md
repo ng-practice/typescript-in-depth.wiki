@@ -385,3 +385,26 @@ export function createMutator<T>(
   options: EntityMutatorOptions<T>
 ): ModelMutator<T>;
 ```
+
+## 23. Setup TSLint
+
+- Install tslint & typescript as development dependency
+  ```bash
+  npm install --save-dev tslint typscript
+  ```
+- Run `npx tslint --init` to generate a tslint.json in your root directory
+- Configure tslint to prefer single quotes instead of double quotes
+  ```json
+  // tslint.json
+  "rules": {
+    "quotemark": [true, "single"]
+  }
+  ```
+- Have a look at your ts files.
+- If there are any errors analyze and fix them.
+
+24. Dive into existing rules
+
+- Take 15 minutes to read through the [TSLint core rules](https://palantir.github.io/tslint/rules/).
+- Pick your favorite rule and explain it to the other attendees.
+- Mention why you think that this rule adds a benefit to the coding guidelines of a project.
