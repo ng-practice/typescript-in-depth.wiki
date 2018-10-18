@@ -334,7 +334,7 @@ function create<T>(construct: Constructor<T>): T {
 }
 
 const list = create(TaskList);
-console.log(instanceof list === Tasklist);
+console.log(list instanceof TaskList);
 ```
 
 ## 21. Build generic `ModelMutator<T>`
