@@ -160,12 +160,12 @@ function dueDates(tasks: any[]) {
 
 ## 10. Class
 
-- Create the file `todo-list.ts` inside `task-board/models` and add a class called `TodoList`.
+- Create the file `todo-list.ts` inside `task-board/models` and add a class called `TaskList`.
 - Add the method `addTaskToList` to that class.
 - Add the method `dueDates` to that class.
 - Add the method `getSortedDescByPriority` to that class.
-- Make tasks a member of `TodoList`.
-- Now `task-board/index.ts` should just use the API of `TodoList` and may do some `console.log`s.
+- Make tasks a member of `TaskList`.
+- Now `task-board/index.ts` should just use the API of `TaskList` and may do some `console.log`s.
 
 ## 11. Barrels
 
@@ -181,9 +181,9 @@ export * from './your-other-model.ts';
 
 ```typescript
 // task-board/index.ts
-import { TodoList, Task } from './models';
+import { TaskList, Task } from './models';
 
-// Use TodoList API...
+// Use TaskList API...
 ```
 
 ## 12. tsconfig | outDir
@@ -249,7 +249,7 @@ import { TodoList, Task } from './models';
 - Add a new method to the `TaskList` called `addUrgentTask` that accepts a Task and UrgentTask as priority
 
 ```typescript
-class TodoList {
+class TaskList {
   // ...
   addUrgentTask(task: Task, priority: TaskPriority) {
     const urgentTask = { ...task, priority };
@@ -260,18 +260,63 @@ class TodoList {
 
 ## 16. Write your first Type Guard
 
-- Introduce a `private` method to `ToDoList` called `isUrgent()`
+- Introduce a `private` method to `TaskList` called `isUrgent()`
 - Check whether a task is urgent or mandatory by checking it's priority property
 - After that, have a look how TypeScript infers the type using your Type Guard
 - Write another method `getUrgent` that yields a filtered list of tasks that must have an urgent priority
   - Use the Type Guard to filter the tasks.
 
 ```typescript
-class TodoList {
+class TaskList {
   // ...
 
   private isUrgent(priority: TaskPriority): priority is UrgentTask {
     // yield true if an urgent priority is detected.
   }
+}
+```
+
+## 18. Provide tasks as readonly dictionary
+
+- Provide a property `tasks` in `TaskList`
+- `tasks` should be a dictionary where all properties of each tasks are readonly.
+  - _[key: string]: /* readonly type for task */_
+
+> You want that tasks can be read from outside but you want to prevent changes to your dictionary.
+
+- Create a mapped type that transforms each property of Task to a readonly property.
+  - **Hint** Use the `readonly` keyword
+
+```typescript
+// Lookup type of a property
+type taskId = Task['id']; // string
+
+// iterate through properties
+type taskProps = { [prop in keyof Task] };
+
+// transform property types
+type optionalTaskProperties = { 
+  [prop in keyof Task]?: Task[prop];
+};
+```
+
+## 19. Configure a path alias
+
+- Add a path alias to your project `task-board`
+- Afterwards, refactor the import path in `index.ts` to use the alias instead of the relative path.
+- Check if everything still works by compiling and running your source code.
+
+```json
+{
+"compilerOptions": {
+  // ...
+
+  "baseUrl": ".",
+  "paths": {
+    "@models/*": [
+      "./models/*"
+    ]
+  }
+ }
 }
 ```
