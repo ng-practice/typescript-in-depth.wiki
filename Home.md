@@ -327,7 +327,7 @@ type optionalTaskProperties = { [prop in keyof Task]?: Task[prop] };
 - Use this function to create an instance of `TaskList`
 
 ```typescript
-type Constructor<T = {}> = new (...args: any[]) => T
+type Constructor<T = {}> = new (...args: any[]) => T;
 
 function create<T>(construct: Constructor<T>): T {
   return new construct();
@@ -339,6 +339,7 @@ console.log(list instanceof TaskList);
 
 ## 21. Build generic `ModelMutator<T>`
 
+- Inside `task-board/`, create a file called `model-mutator.ts` inside `lib/`.
 - Unify the process mutating objects by providing a generic mutator
 - Create a factory function (`createModelMutator<T>`) that yields an object providing several mutation operations.
 
@@ -461,7 +462,7 @@ function Log(message: string) {
   return function logFn(constructor: Function) {
     // log passed message
     // add property `additionalData` to constructor.prototype
-  }
+  };
 }
 
 @Log('Your message here...')
@@ -472,3 +473,60 @@ class TaskList {
 console.log(new TaskList()['additionalData']);
 ```
 
+## 28. Setup Jest
+
+- Run the following command to install Jest and it's dependencies
+  - `npm i -D jest @types/jest ts-jest typescript`
+- Add the basic configuration for Jest to the package.json
+  ```json
+  {
+    // ...
+    "jest": {
+      "transform": {
+        "^.+\\.tsx?$": "ts-jest"
+      },
+      "testRegex": "(/__tests__/.*|(\\.|/)(test|spec))\\.(jsx?|tsx?)$",
+      "moduleFileExtensions": [
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "json",
+        "node"
+      ]
+    }
+  }
+  ```
+- Add the following scripts to your `package.json` to be able to run test with Jest.
+  ```json
+  {
+    scripts: {
+      "test": "jest",
+      "test:watch": "jest --watch"
+    }
+  }
+  ```
+
+## 29. Test ModelMutator<T>
+
+- Create the file `model-mutator.spec.ts` in the same directory where saved `model-mutator.ts` is saved
+- Implement the test cases below
+
+> **Please** have a look at Jest's [Matchers](https://jestjs.io/docs/en/using-matchers#common-matchers) to write test expectations.
+
+```typescript
+describe('ModelMutator', () => {
+  describe('addOne', () => {
+    describe('When no id is given', () => {
+      it('should raise an error', () => /* add test*/);
+      it('should not run the mutation', () => /* add test*/);
+    });
+
+    describe('When the passed Dictionary is empty', () => {
+      it('should not raise an error', () => /* add test*/);
+      it('should create and use an empty object', () => /* add test*/);
+      it('should add the passed model to the dictionary', () => /* add test*/);
+    });
+  });
+});
+```
