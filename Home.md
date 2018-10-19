@@ -407,13 +407,13 @@ export function createMutator<T>(
 - If there are any errors analyze and fix them.
 - You can fix issues automatically by running ` npx tslint --project ./src/task-board/tsconfig.json --fix`.
 
-24. Dive into existing rules
+## 24. Dive into existing rules
 
 - Take 15 minutes to read through the [TSLint core rules](https://palantir.github.io/tslint/rules/).
 - Pick your favorite rule and explain it to the other attendees.
 - Mention why you think that this rule adds a benefit to the coding guidelines of a project.
 
-25. Apply tslint rules from Airbnb
+## 25. Apply tslint rules from Airbnb
 
 - Install tslint rule set form Airbnb
 
