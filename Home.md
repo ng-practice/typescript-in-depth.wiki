@@ -438,6 +438,16 @@ npm install tslint-config-airbnb --save-dev
 ## 27. Logging Decorator
 
 - Write a decorator called `Log`
+- Enable Decorators by adding the needed configuration to `tsconfig.json`
+  ```json
+  {
+    compilerOptions: {
+      // ...
+      "experimentalDecorators": true,
+      "emitDecoratorMetadata": true,
+    }
+  }  
+  ```
 - `Log` should accept a parameter `message`
 - `Log` should call console.log to print the passed `message`
 - `Log` should attach a property `additionalData` to the annotated class and a assign some value.
@@ -461,3 +471,4 @@ class TaskList {
 
 console.log(new TaskList()['additionalData']);
 ```
+
