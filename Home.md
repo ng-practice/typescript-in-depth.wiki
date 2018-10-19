@@ -393,7 +393,7 @@ export function createMutator<T>(
 
 - Install tslint & typescript as development dependency
   ```bash
-  npm install --save-dev tslint typscript
+  npm install --save-dev tslint typescript
   ```
 - Run `npx tslint --init` to generate a tslint.json in your root directory
 - Configure tslint to prefer single quotes instead of double quotes
