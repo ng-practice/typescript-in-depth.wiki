@@ -416,6 +416,7 @@ export function createMutator<T>(
 ## 25. Apply tslint rules from Airbnb
 
 - Install tslint rule set form Airbnb
+- Have a look at the JS style guide written by the Airbnb team: https://github.com/airbnb/javascript
 
 ```bash
 npm install tslint-config-airbnb --save-dev
