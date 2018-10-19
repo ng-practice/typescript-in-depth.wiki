@@ -348,8 +348,8 @@ export interface Dictionary<T> {
 }
 
 export interface ModelMutator<T> {
-  addOne(ModelMutator: T, entities: Dictionary<T>): Dictionary<T>;
-  addMany(ModelMutator: T[], entities: Dictionary<T>): Dictionary<T>;
+  addOne(model: T, entities: Dictionary<T>): Dictionary<T>;
+  addMany(model: T[], entities: Dictionary<T>): Dictionary<T>;
 }
 
 export function createMutator<T>(): ModelMutator<T>;
