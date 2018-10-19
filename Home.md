@@ -428,3 +428,34 @@ npm install tslint-config-airbnb --save-dev
   + "extends": [ "tslint-config-airbnb" ]
 }
 ```
+
+## 26. Write your own TSLint Rule
+
+> ...
+
+## 27. Logging Decorator
+
+- Write a decorator called `Log`
+- `Log` should accept a parameter `message`
+- `Log` should call console.log to print the passed `message`
+- `Log` should attach a property `additionalData` to the annotated class and a assign some value.
+- Annotate the class `TaskList` with @Log.
+- Afterwards, create an instance of Tasklist
+  - It should log the message to the console
+  - The instance of TaskList should have an additional property `additionalData`
+
+```typescript
+function Log(message: string) {
+  return function logFn(constructor: Function) {
+    // log passed message
+    // add property `additionalData` to constructor.prototype
+  }
+}
+
+@Log('Your message here...')
+class TaskList {
+  // ...
+}
+
+console.log(new TaskList()['additionalData']);
+```
