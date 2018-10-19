@@ -522,7 +522,7 @@ describe('ModelMutator', () => {
       it('should not run the mutation', () => /* add test*/);
     });
 
-    describe('When the passed Dictionary is empty', () => {
+    describe('When the passed Dictionary is null', () => {
       it('should not raise an error', () => /* add test*/);
       it('should create and use an empty object', () => /* add test*/);
       it('should add the passed model to the dictionary', () => /* add test*/);
