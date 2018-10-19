@@ -405,6 +405,7 @@ export function createMutator<T>(
   ```
 - Have a look at your ts files.
 - If there are any errors analyze and fix them.
+- You can fix issues automatically by running ` npx tslint --project ./src/task-board/tsconfig.json --fix`.
 
 24. Dive into existing rules
 
