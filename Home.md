@@ -426,8 +426,8 @@ npm install tslint-config-airbnb --save-dev
 
 ```diff
 {
-  - "extends": [ "tslint:recommended" ]
-  + "extends": [ "tslint-config-airbnb" ]
+-   "extends": [ "tslint:recommended" ]
++   "extends": [ "tslint-config-airbnb" ]
 }
 ```
 
